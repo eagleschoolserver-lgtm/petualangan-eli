@@ -1,0 +1,55 @@
+*{box-sizing:border-box} :root{--ink:#213047;--gold:#f5c45c;--cream:#fff8e8;--green:#245b48}body{margin:0;background:#142b31;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}button{border:0;border-radius:12px;padding:11px 17px;background:#fff0c9;color:#26374a;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #c8a85e}button:active{transform:translateY(2px);box-shadow:none}button.primary{background:linear-gradient(#ffdb7a,#f0ae3c);color:#39280c}button.danger{background:#a83e3e;color:white}.screen{width:min(100vw,calc(100vh * 16 / 9));height:min(100vh,calc(100vw * 9 / 16));margin:auto;position:relative;overflow:hidden;background:#8dc6a0}.title-screen{display:grid;place-items:center;background:linear-gradient(120deg,#193d39dd,#193d3988),url('assets/images/desa-damai.png') center/cover}.title-art{position:absolute;inset:0}.title-art img{width:100%;height:100%;object-fit:cover;opacity:.64;image-rendering:pixelated}.title-card{position:relative;text-align:center;width:min(640px,90%);padding:clamp(16px,3vw,34px);background:#fff9e9ed;border:5px solid #f1c76a;border-radius:24px;box-shadow:0 14px 40px #152b2b88}.eyebrow{font-size:clamp(9px,1vw,13px);letter-spacing:2px;font-weight:900;color:#52745b}.title-card h1{font-size:clamp(27px,4.5vw,54px);line-height:1;margin:8px 0;color:#245640;text-shadow:2px 3px #e8c46e}.title-card h2{font-size:clamp(13px,2vw,22px);letter-spacing:3px;margin:8px}.verse{font-size:clamp(11px,1.4vw,16px);font-style:italic}.menu-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}.hud{height:54px;background:#193c35;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:6px 14px}.stats,.hud-actions{display:flex;gap:12px;align-items:center}.hud-actions button{padding:6px 10px;font-size:17px}.mission-banner{position:absolute;z-index:20;top:16px;left:16px;transform:none;width:min(430px,45%);background:rgba(255,248,226,.98);border:2px solid #e3b85b;border-radius:12px;padding:9px 14px;text-align:left;display:grid;gap:2px;box-shadow:0 3px 8px #243c3155}.mission-banner span{font-size:10px;letter-spacing:2px;font-weight:900;color:#a16b18}.mission-banner b{font-size:clamp(12px,1.5vw,17px)}.mission-banner small{font-size:clamp(9px,1vw,12px)}.world-wrap{position:absolute;z-index:1;inset:0 0 34px}.world-wrap canvas{width:100%;height:100%;display:block;image-rendering:pixelated}.near-hint{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);background:#152e2be8;color:#fff;padding:8px 16px;border-radius:20px;font-weight:800}.compass{position:absolute;right:12px;top:125px;background:#fff2d9e8;border:2px solid #d4a74f;border-radius:12px;padding:8px;text-align:center;display:grid;gap:2px;min-width:90px}.compass small{font-size:9px;font-weight:900}.compass b{font-size:25px;color:#b64d32}.compass span{font-size:10px}.game-footer{position:absolute;bottom:0;height:34px;width:100%;display:flex;justify-content:space-around;align-items:center;background:#173b34;color:#fff;font-size:11px}.game-footer button{padding:4px 9px;font-size:11px}.mobile-controls{display:none}.overlay{position:fixed;inset:0;z-index:20;background:#101f26bb;display:grid;place-items:center;padding:16px}.overlay[hidden]{display:none}.panel,.dialog-box,.activity-box{width:min(680px,94vw);max-height:90vh;overflow:auto;background:var(--cream);border:4px solid #e7bc5b;border-radius:20px;padding:24px;box-shadow:0 15px 50px #0007;position:relative}.panel h2,.activity-box h2{margin:0 0 14px;color:#245640}.close{position:absolute;right:12px;top:12px;padding:6px 10px}.dialog-box{width:min(720px,94vw);background:#fff8e9}.speaker{display:flex;align-items:center;gap:12px;border-bottom:2px solid #ead9b5;padding-bottom:12px}.portrait{width:62px;height:62px;border-radius:12px;background:#d5e8d2;display:grid;place-items:center;font-size:36px}.speaker h3{margin:2px 0}.speaker small{color:#9a6a23;font-weight:900;letter-spacing:2px}.speaker>span{margin-left:auto;font-weight:900;color:#986a20}#dialogText{min-height:80px;line-height:1.6;font-size:16px}.choices,.answer-choices{display:grid;gap:9px;margin:14px 0}.choices button,.answer-choices button{text-align:left;background:#fff;border:2px solid #e4d2a8;box-shadow:none}.answer-choices button:hover,.choices button:hover{border-color:#c58b30;background:#fff1ce}#feedback{font-weight:800;min-height:24px}.activity-box{width:min(700px,94vw)}.activity-box>small{letter-spacing:2px;color:#a16b18;font-weight:900}.activity-box p{line-height:1.6}.toggle{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #ead9b5;font-weight:700}.toggle input{width:22px;height:22px}.map-image{position:relative}.map-image img{width:100%;border-radius:12px}.map-image span{position:absolute;font-size:26px;font-weight:900;text-shadow:0 0 4px white}.map-image #mapPin{left:47%;top:62%;color:#1767d1}.map-image #mapGoal{left:60%;top:30%;color:#f3b400}.report table{width:100%;border-collapse:collapse;font-size:13px}.report th,.report td{padding:8px;border-bottom:1px solid #e3d4b6;text-align:left}.report tfoot{font-weight:900}.notice{position:fixed;z-index:40;left:50%;top:15%;transform:translateX(-50%);background:#173c35;color:white;padding:12px 22px;border:2px solid #f2c35f;border-radius:14px;box-shadow:0 8px 25px #0005;font-weight:800}.notice[hidden]{display:none}@media(max-width:700px){.screen{width:100vw;height:100dvh}.title-card{padding:18px}.mission-banner{top:58px}.world-wrap{bottom:132px}.game-footer{height:30px;font-size:9px}.mobile-controls{display:flex;position:absolute;bottom:38px;left:12px;right:12px;justify-content:space-between;align-items:end;pointer-events:none}.virtual-joystick{pointer-events:auto;position:relative;width:clamp(142px,22vw,188px);height:clamp(142px,22vw,188px);border-radius:50%;border:5px solid #d6b15b;background:radial-gradient(circle at 50% 48%,rgba(22,55,46,.96),rgba(8,31,28,.94) 72%);box-shadow:0 5px 14px #0008,inset 0 0 0 3px #ffffff18;touch-action:none;user-select:none;-webkit-user-select:none}
+.virtual-joystick:before{content:"";position:absolute;inset:13%;border:1px solid #ffffff18;border-radius:50%;pointer-events:none}
+.joystick-knob{position:absolute;left:50%;top:50%;width:37%;height:37%;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #fff;background:radial-gradient(circle at 35% 30%,#fff1b0,#e9bd55 58%,#b87a22);box-shadow:0 3px 9px #0008;pointer-events:none}
+.joy-arrow{position:absolute;color:#d9b95e;font-size:clamp(12px,2vw,18px);line-height:1;opacity:.9;pointer-events:none}
+.joy-up{top:6%;left:50%;transform:translateX(-50%)}
+.joy-down{bottom:6%;left:50%;transform:translateX(-50%)}
+.joy-left{left:6%;top:50%;transform:translateY(-50%)}
+.joy-right{right:6%;top:50%;transform:translateY(-50%)}.talk{pointer-events:auto;background:#f4c45e}.compass{top:135px;right:7px;min-width:75px}.hud{height:50px}.hud-actions{gap:5px}.hud-actions button{padding:6px}.stats{gap:7px;font-size:12px}.report{padding:17px}.report table{font-size:11px}}\n.portrait{overflow:hidden}.portrait img{width:100%;height:100%;object-fit:contain;object-position:center bottom}\n
+.portrait-pair{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:1px;overflow:hidden}.portrait-pair img{width:50%;height:100%;object-fit:contain;object-position:center bottom}
+
+/* Dialogue layout fix: keep character portrait inside its header column. */
+.dialog-box{display:flex;flex-direction:column;gap:14px;padding:24px;overflow-x:hidden}
+.dialog-box .speaker{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;min-height:92px;padding:0 0 14px;flex:0 0 auto}
+.dialog-box .speaker .portrait{display:flex;align-items:center;justify-content:center;flex:0 0 76px;width:76px;height:84px;min-width:76px;max-width:76px;overflow:hidden;border-radius:12px}
+.dialog-box .speaker .portrait img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center bottom}
+.dialog-box .speaker>div:nth-child(2){min-width:0}
+.dialog-box .speaker h3{margin:5px 0 0;line-height:1.2;overflow-wrap:anywhere}
+.dialog-box .speaker>span{white-space:nowrap;align-self:start;padding-top:8px}
+.dialog-box #dialogText{display:block;position:relative;clear:both;width:100%;min-height:92px;margin:2px 0 10px;padding:8px 2px 4px;line-height:1.65;font-size:clamp(15px,1.5vw,19px);overflow-wrap:anywhere}
+.dialog-box .choices{width:100%;margin:4px 0 8px}
+.dialog-box #dialogNext{align-self:flex-end;min-width:150px}
+@media(max-width:520px){
+ .dialog-box{padding:18px}
+ .dialog-box .speaker{grid-template-columns:64px minmax(0,1fr) auto;gap:10px;min-height:76px}
+ .dialog-box .speaker .portrait{flex-basis:64px;width:64px;height:70px;min-width:64px;max-width:64px}
+ .dialog-box #dialogText{min-height:100px;font-size:15px}
+}
+
+@media(max-width:650px){.mission-banner{top:8px;left:8px;width:min(340px,calc(100% - 16px));padding:7px 10px}}
+
+@media(max-width:700px){
+ .mobile-controls{left:12px;right:12px;bottom:38px;align-items:flex-end}
+ .virtual-joystick{width:clamp(136px,34vw,176px);height:clamp(136px,34vw,176px)}
+ .talk{max-width:150px;min-height:48px}
+}
+@media(min-width:701px){.mobile-controls{display:none!important}}
+
+/* Touch navigation: switch between analog joystick and directional pad. */
+.touch-nav{display:flex;flex-direction:column;align-items:flex-start;gap:7px;pointer-events:auto}
+.control-mode{background:#173b34eF;color:#fff8e9;border:2px solid #d6b15b;border-radius:18px;padding:6px 12px;font-size:12px;font-weight:900;box-shadow:0 3px 8px #0006;touch-action:manipulation}
+.touch-dpad{display:grid;gap:5px;padding:7px;border:3px solid #d6b15b;border-radius:18px;background:#102d29eF;box-shadow:0 5px 14px #0008;touch-action:none}
+.touch-dpad[hidden]{display:none}
+.touch-dpad>button{margin:auto}
+.touch-dpad>div{display:flex;gap:5px}
+.touch-dpad button{width:clamp(43px,7vw,58px);height:clamp(43px,7vw,58px);padding:0;border-radius:13px;background:linear-gradient(#fff3c9,#e8b94d);border:2px solid #fff2c5;color:#173b34;font-size:clamp(18px,3vw,23px);font-weight:1000;box-shadow:0 3px 0 #9c7029;touch-action:none}
+.touch-dpad button:active{transform:translateY(2px);box-shadow:0 1px 0 #9c7029}
+.mobile-controls{align-items:flex-end}
+@media(max-width:700px){
+ .mobile-controls{left:10px;right:10px;bottom:38px;align-items:flex-end}
+ .touch-nav{gap:5px}
+ .virtual-joystick{width:clamp(132px,32vw,170px);height:clamp(132px,32vw,170px)}
+ .touch-dpad button{width:clamp(42px,11vw,54px);height:clamp(42px,11vw,54px)}
+ .control-mode{font-size:11px;padding:5px 10px}
+}
+@media(min-width:701px){.mobile-controls{display:none!important}}

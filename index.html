@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Jejak Kasih Yesus — RPG 2D Desa Rajawali</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+<section id="titleScreen" class="screen title-screen">
+  <div class="title-art"><img src="assets/images/desa-damai.png" alt="Desa Damai Sejahtera"></div>
+  <div class="title-card"><p class="eyebrow">PKBM EAGLE SCHOOL · PENDIDIKAN AGAMA KRISTEN KELAS X</p>
+    <h1>JEJAK KASIH YESUS</h1><h2>RPG 2D DESA RAJAWALI</h2>
+    <p class="verse">“Jadilah pelaku firman dan bukan hanya pendengar.”<br><b>Yakobus 1:22</b></p>
+    <div class="menu-buttons"><button id="startBtn" class="primary">Mulai Petualangan</button><button id="continueBtn" hidden>Lanjutkan</button><button data-modal="guideModal">Panduan Bermain</button><button data-modal="settingsModal">Pengaturan Suara</button></div>
+  </div>
+</section>
+<section id="gameScreen" class="screen" hidden>
+  <header class="hud">
+    <div class="stats"><span>❤️ <b id="life">3/3</b></span><span>🏅 <b id="score">0</b></span><span>⭐ <b id="stars">0</b></span></div>
+    <div class="hud-actions"><button id="mapBtn" title="Peta">🗺️</button><button data-modal="guideModal" title="Panduan">❔</button><button data-modal="settingsModal" title="Suara">🔊</button><button data-modal="infoModal" title="Info">ⓘ</button></div>
+  </header>
+  <div class="mission-banner"><span id="phase">PROLOG</span><b id="missionTitle">Panggilan untuk Menjadi Berkat</b><small id="missionHint">Temui Pak Dedie di Taman Desa.</small></div>
+  <div class="world-wrap"><canvas id="world" width="960" height="540" aria-label="Peta permainan Desa Rajawali"></canvas>
+    <div id="nearHint" class="near-hint" hidden>Tekan E — Bicara</div>
+    <div class="compass"><small>PANDUAN ARAH</small><b id="compassArrow">⬆</b><span id="compassText">Balai Desa</span></div>
+  </div>
+  <div class="mobile-controls">
+    <div class="touch-nav">
+      <button id="controlModeBtn" class="control-mode" type="button">Joystick ▾</button>
+      <div id="virtualJoystick" class="virtual-joystick" role="application" aria-label="Joystick untuk menggerakkan Eli"><div class="joy-arrow joy-up">▲</div><div class="joy-arrow joy-down">▼</div><div class="joy-arrow joy-left">◀</div><div class="joy-arrow joy-right">▶</div><div id="joystickKnob" class="joystick-knob"></div></div>
+      <div id="touchDpad" class="touch-dpad" hidden aria-label="Tombol navigasi arah">
+        <button data-dir="up" aria-label="Berjalan ke atas">▲</button>
+        <div><button data-dir="left" aria-label="Berjalan ke kiri">◀</button><button data-dir="down" aria-label="Berjalan ke bawah">▼</button><button data-dir="right" aria-label="Berjalan ke kanan">▶</button></div>
+      </div>
+    </div>
+    <button id="touchTalk" class="talk" hidden>Sentuh / Bicara</button>
+  </div>
+  <footer class="game-footer"><span>WASD / ← ↑ → ↓ : berjalan</span><span>E : bicara · M : peta</span><button id="journalBtn">📖 Jurnal Misi</button></footer>
+</section>
+<div id="dialogModal" class="overlay" hidden><div class="dialog-box"><div class="speaker"><div id="portrait" class="portrait">👤</div><div><small>PERCAKAPAN</small><h3 id="speakerName">Pak Dedie</h3></div><span id="pageNo">1 / 1</span></div><p id="dialogText"></p><div id="dialogChoices" class="choices"></div><button id="dialogNext" class="primary">Lanjutkan ▸</button></div></div>
+<div id="activityModal" class="overlay" hidden><div class="activity-box"><small>AKTIVITAS ROHANI</small><h2 id="activityTitle">Tantangan Misi</h2><p id="activityQuestion"></p><div id="answerChoices" class="answer-choices"></div><p id="feedback" aria-live="polite"></p><button id="retryBtn" class="primary" hidden>Coba Lagi</button><button id="backVillage" hidden>← Kembali ke Desa</button></div></div>
+<div id="mapModal" class="overlay" hidden><div class="panel"><button class="close" data-close>✕</button><h2>Peta Desa Damai Sejahtera</h2><div class="map-image"><img src="assets/images/desa-damai.png" alt="Peta ilustrasi desa"><span id="mapPin">●</span><span id="mapGoal">★</span></div><p>● Posisi Eli &nbsp;&nbsp; ★ Tujuan misi aktif</p><button data-close class="primary">Kembali ke Desa</button></div></div>
+<div id="journalModal" class="overlay" hidden><div class="panel"><button class="close" data-close>✕</button><h2>Jurnal Petualangan</h2><div id="journalContent"></div><button data-close class="primary">Tutup Jurnal</button></div></div>
+<div id="guideModal" class="overlay" hidden><div class="panel"><button class="close" data-close>✕</button><h2>Cara Bermain</h2><ul><li>WASD atau tombol panah: berjalan.</li><li>E atau tombol Sentuh/Bicara: berbicara dengan NPC.</li><li>M atau ikon peta: membuka peta desa.</li><li>Ikuti bintang tujuan dan selesaikan misi secara berurutan.</li><li>Nyawa awal 3/3; sesuai storyboard, jawaban salah tidak mengurangi nyawa dan tantangan dapat dicoba kembali.</li></ul><button data-close class="primary">Saya Siap</button></div></div>
+<div id="settingsModal" class="overlay" hidden><div class="panel"><button class="close" data-close>✕</button><h2>Pengaturan Suara</h2><label class="toggle">Musik Latar <input id="musicToggle" type="checkbox" checked></label><label class="toggle">Efek Suara <input id="sfxToggle" type="checkbox" checked></label><button data-close class="primary">Simpan</button></div></div>
+<div id="infoModal" class="overlay" hidden><div class="panel"><button class="close" data-close>✕</button><h2>Info Materi</h2><p><b>Materi:</b> Pendidikan Agama Kristen dan Budi Pekerti Kelas X — Menjadi Manusia yang Bertanggung Jawab di Dalam Masyarakat.</p><p><b>Dibuat oleh:</b> Fath Fadhilah Wardiwira<br><b>Gambar:</b> ChatGPT<br><b>Musik:</b> Musik instrumental original yang dibuat untuk game ini.</p><p>Skema permainan, karakter, dan nama tempat bersifat fiktif serta hanya menjadi pendukung pembelajaran.</p><button id="restartInfo" class="danger">Mulai Ulang Game</button></div></div>
+<div id="reportModal" class="overlay" hidden><div class="panel report"><h2>🏆 Laporan Akhir Petualangan</h2><p>Desa Damai Sejahtera menjadi lebih baik karena kamu telah menunjukkan kasih, kepedulian, kejujuran, pelayanan, dan tanggung jawab. Petualangan menjadi berkat tidak berhenti di dalam game—sekarang saatnya menerapkannya dalam kehidupan nyata!</p><table><thead><tr><th>No</th><th>Misi</th><th>Bintang</th><th>Skor</th></tr></thead><tbody id="reportRows"></tbody><tfoot><tr><th colspan="3">Total Skor</th><th id="totalScore">0</th></tr></tfoot></table><h3 id="rank"></h3><p>Ajak teman sekelas bermain dan bandingkan skor kalian. Diskusikan tindakan nyata yang bisa dilakukan bersama!</p><button id="resetBtn" class="primary">Reset & Mulai Ulang</button></div></div>
+<div id="notice" class="notice" hidden></div>
+</main><script src="game.js"></script>
+</body></html>
