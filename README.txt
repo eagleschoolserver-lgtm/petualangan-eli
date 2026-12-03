@@ -143,3 +143,17 @@ PEMBARUAN NAVIGASI LAYAR SENTUH DAN PROPORSI NPC
 - Tombol "Sentuh / Bicara" tetap muncul ketika Eli berada dekat NPC.
 - Sprite NPC dibuat lebih ramping: Pak Dedie 36x75 px; NPC lain 34x70 px; pasangan Maya & Beni masing-masing 34x70 px. Tinggi karakter dipertahankan agar tidak mengubah titik kaki.
 - Keyboard WASD/panah tetap berfungsi seperti sebelumnya.
+
+PEMBARUAN IKON KONTROL DAN MUSIK LATAR
+- HUD memiliki tombol ikon gamepad (🎮). Ketuk untuk menampilkan atau menyembunyikan panel navigasi sentuh; indikator tombol berubah saat kontrol tampil.
+- Panel kontrol mendukung dua mode yang sudah ada: joystick analog dan D-pad tombol arah, dapat diganti dari tombol mode pada panel.
+- Musik latar diganti dengan komposisi instrumental original khusus game (tanpa lagu rohani berhak cipta): piano hangat, petikan senar akustik, pad string lembut, motif flute dan bell yang cerah.
+- Musik berdurasi sekitar 45,7 detik, stereo WAV PCM, berulang (loop), volume awal lembut tetap dikendalikan oleh pengaturan musik. Pemutaran dimulai setelah interaksi pemain sesuai aturan autoplay browser.
+- Semua aset audio lokal; tidak memakai CDN, tautan luar, framework, atau server.
+
+PEMBARUAN START GAME, ANIMASI NPC, DAN SOUND MISI BERHASIL
+- Tombol "Mulai Petualangan" kini menyembunyikan layar judul dan langsung menampilkan layar game 16:9, lalu membawa viewport ke game dan memfokuskan canvas agar kontrol keyboard langsung siap digunakan.
+- Sprite Pak Dedie diperlebar dari 36 px menjadi 46 px dengan tinggi tetap 75 px, sehingga proporsi visualnya lebih seimbang.
+- Semua NPC diberi animasi idle halus: bergeser horizontal sekitar 3 px dan bob vertikal sekitar 1 px secara sinusoidal. Nama NPC mengikuti pergeseran sprite; posisi interaksi/collision tetap pada titik asli agar NPC mudah didekati.
+- Saat jawaban benar dan misi berhasil diselesaikan, game memainkan jingle pendek empat nada yang meningkat (sine chime) sebagai umpan balik keberhasilan. Efek mengikuti sakelar Efek Suara; jika dimatikan, jingle tidak dimainkan.
+- Musik latar dan aset tetap lokal/offline.
